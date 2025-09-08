@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>📱Contact List</title>
+
+    <style>
+      .container {
+        border: 1px solid lightgrey;
+        width: 400px;
+        min-height: 300px;
+        border-radius: 16px;
+        margin: 40px auto;
+        padding: 20px 40px;
+        box-sizing: border-box;
+        box-shadow: 5px 5px 5px lightblue;
+      }
+      h1 {
+        text-align: center;
+      }
+      .input {
+        padding: 10px 20px;
+        margin: 10px 0;
+        width: 90%;
+      }
+      .textbox {
+        display: flex;
+        flex-direction: column;
+      }
+      #btn {
+        background-color: black;
+        border: none;
+        color: white;
+        padding: 10px 20px;
+        cursor: pointer;
+      }
+      .row {
+        display: flex;
+        justify-content: space-around;
+        background-color: pink;
+        padding: 10px 20px;
+        margin: 5px 0px;
+      }
+      p {
+        padding: 0;
+        margin: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>Contact List 📱</h1>
+      <div class="textbox">
+        <input type="text" name="" id="name" placeholder="Name" class="input" />
+        <input type="text" id="number" placeholder="Mob No" class="input" />
+      </div>
+      <button id="btn" onclick="getContact()">Submit</button>
+      <div id="collection"></div>
+    </div>
+    <script>
+      let currentContactName = null;
+      let currentContactNumber = null;
+
+      function getContact() {
+        const nameData = document.getElementById("name").value;
+        const numberData = document.getElementById("number").value;
+        if (currentContactName !== null && currentContactNumber !== null) {
+          console.log(currentContactName, currentContactNumber);
+          currentContactName.textContent = nameData;
+          currentContactNumber.textContent = numberData;
+          currentContactName = null;
+          currentContactNumber = null;
+        } else {
+          if (
+            nameData != "" &&
+            numberData != "" &&
+            numberData.toString().length === 10
+          ) {
+            const collection = document.getElementById("collection");
+            const div = document.createElement("div");
+            div.classList.add("row");
+            const pName = document.createElement("p");
+            pName.textContent = nameData;
+            div.appendChild(pName);
+            const pNumber = document.createElement("p");
+            pNumber.textContent = numberData;
+            div.appendChild(pNumber);
+            let innerDiv = document.createElement("div");
+            innerDiv.innerHTML = ` <button onclick="editContact(this)">Edit</button>
+                    <button onclick="deleteContact(this)">Delete</button>`;
+            div.appendChild(innerDiv);
+            collection.appendChild(div);
+          } else {
+            alert("Enter valid data ⚠️⚠️⚠️");
+          }
+        }
+        document.getElementById("name").value = "";
+        document.getElementById("number").value = "";
+      }
+
+      function editContact(btn) {
+        const divContactName =
+          btn.parentElement.parentElement.childNodes[0].textContent;
+        const divContactNumber =
+          btn.parentElement.parentElement.childNodes[1].textContent;
+        document.getElementById("name").value = divContactName;
+        document.getElementById("number").value = divContactNumber;
+        currentContactName = btn.parentElement.parentElement.childNodes[0];
+        currentContactNumber = btn.parentElement.parentElement.childNodes[1];
+      }
+
+      function deleteContact(btn) {
+        const divContact = btn.parentElement.parentElement.remove();
+      }
+    </script>
+  </body>
+</html>
